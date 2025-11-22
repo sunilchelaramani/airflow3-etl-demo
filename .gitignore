@@ -1,0 +1,106 @@
+# ----------------------------------------
+# Python
+# ----------------------------------------
+__pycache__/
+*.py[cod]
+*.egg
+*.egg-info/
+.eggs/
+dist/
+build/
+*.manifest
+*.spec
+
+# Virtualenv
+venv/
+env/
+.venv/
+
+# Pipenv / Poetry
+Pipfile.lock
+poetry.lock
+
+# ----------------------------------------
+# Airflow Specific
+# ----------------------------------------
+# Local Airflow directories
+airflow.cfg
+webserver_config.py
+
+# Logs and temp files
+logs/
+*/logs/
+airflow.db
+airflow.sqlite
+airflow-worker.pid
+*.pid
+*.log
+
+# Scheduler metadata DB backups
+*.bak
+
+# Local airflow home directories
+.airflow/
+.airflow_home/
+.airflow_env/
+
+# Fernet keys
+fernet_key.txt
+
+# ----------------------------------------
+# Docker / Compose / Containers
+# ----------------------------------------
+# Docker Compose override files
+docker-compose.override.yml
+docker-compose.local.yml
+
+# Docker generated artifacts
+*.pid
+*.tar
+*.log
+
+# mounted volumes
+dags/__pycache__/
+plugins/__pycache__/
+
+# ----------------------------------------
+# Environment / Credentials
+# ----------------------------------------
+.env
+.env.*
+*.env
+*.local
+*.secrets
+*.secret
+credentials.json
+*.pem
+*.key
+*.crt
+
+# AWS / GCP / Azure
+*.tfstate
+*.tfstate.*
+.terraform/
+.terraform.lock.hcl
+
+# ----------------------------------------
+# Node (if UI extensions)
+node_modules/
+npm-debug.log
+yarn-error.log
+
+# ----------------------------------------
+# IDE files
+# VSCode
+.vscode/
+
+# Pycharm / JetBrains
+.idea/
+
+# ----------------------------------------
+# OS Files
+# macOS
+.DS_Store
+
+# Windows
+Thumbs.db

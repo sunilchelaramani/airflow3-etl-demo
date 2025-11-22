@@ -1,0 +1,34 @@
+name: Deploy Airflow DAGs
+
+on:
+  # push:
+  #   branches:
+  #     - main
+  #   paths:
+  #     - "dags/**"
+      
+jobs:
+  deploy-airflow-dags:
+    name: Deploy DAGs to Airflow Host
+    runs-on: [self-hosted, airflow]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Copy DAGs to Airflow host volume
+        run: |
+          echo "Copying DAGs to /home/gitrunner/airflow/dags..."
+          rsync -av --delete ./dags/ /home/gitrunner/airflow/dags/
+
+
+      # - name: Copy plugins to Airflow host volume
+      #   run: |
+      #     echo "Copying plugins to /home/gitrunner/airflow/plugins..."
+      #     rsync -av --delete ./plugins/ /home/gitrunner/airflow/plugins/
+
+      # - name: Restart Airflow Docker Services
+      #   run: |
+      #     echo "Restarting Airflow scheduler and webserver..."
+      #     cd /home/gitrunner/airflow
+      #     docker compose restart airflow-scheduler airflow-worker
