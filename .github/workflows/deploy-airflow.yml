@@ -1,6 +1,7 @@
 name: Deploy Airflow DAGs
 
 on:
+  workflow_dispatch:
   # push:
   #   branches:
   #     - main
